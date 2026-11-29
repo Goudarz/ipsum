@@ -171,6 +171,11 @@ footer.wp-block-template-part {
 	border-bottom-color: var(--wp--preset--color--accent-5);
 }
 
+/* The Format Link rule belongs at the start of the link in either reading direction. */
+.ipsum-format-link-line {
+	border-inline-start: 1px dotted currentcolor;
+}
+
 /*
  * Author cards: core hides the Author Name block for post types that do not
  * support authors, but the hand-written "Written by" byline would remain.
