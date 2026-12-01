@@ -107,6 +107,12 @@ span[style*="text-decoration"] {
 	display: block;
 }
 
+/* Keep punctuation with inline code in RTL prose, just as the Code block does. */
+:where(:not(pre) > code:not([dir])) {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
 /*
  * Prevents unnecessary scrollbars while handling long lines of preformatted text.
  * https://core.trac.wordpress.org/ticket/63875
