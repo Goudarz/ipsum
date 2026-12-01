@@ -220,6 +220,38 @@ if ( ! function_exists( 'ipsum_search_aria_label_support' ) ) :
 endif;
 add_filter( 'block_type_metadata', 'ipsum_search_aria_label_support' );
 
+if ( ! function_exists( 'ipsum_isolate_search_term' ) ) :
+	/**
+	 * Keeps punctuation with the search term in a mixed-direction Query Title.
+	 *
+	 * @since Ipsum 1.0
+	 *
+	 * @param string $content Rendered block markup.
+	 * @param array  $block   Parsed Query Title block.
+	 * @return string Rendered block markup.
+	 */
+	function ipsum_isolate_search_term( $content, $block ) {
+		if ( ! is_search() || 'search' !== ( $block['attrs']['type'] ?? null ) || ! ( $block['attrs']['showSearchTerm'] ?? true ) ) {
+			return $content;
+		}
+
+		$term = get_search_query();
+		if ( '' === $term ) {
+			return $content;
+		}
+
+		// Match core's translated heading so a term like "for" is isolated only at its placeholder.
+		/* translators: %s: Search term. This is the existing core/query-title string. */
+		$format = __( 'Search results for: &#8220;%s&#8221;' ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Reuse the WordPress translation.
+		return str_replace(
+			'>' . sprintf( $format, $term ) . '</',
+			'>' . sprintf( $format, '<bdi>' . $term . '</bdi>' ) . '</',
+			$content
+		);
+	}
+endif;
+add_filter( 'render_block_core/query-title', 'ipsum_isolate_search_term', 10, 2 );
+
 if ( ! function_exists( 'ipsum_register_block_styles' ) ) :
 	/**
 	 * Registers block style variations.
